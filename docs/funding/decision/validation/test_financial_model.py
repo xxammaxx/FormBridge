@@ -11,8 +11,12 @@ formula without changing the documented expectation fails the test.
 
 from __future__ import annotations
 
+import os
+import subprocess
+import sys
 import unittest
 from decimal import Decimal
+from pathlib import Path
 
 from financial_model import (
     COMM_MAX_FUNDING,
@@ -607,6 +611,25 @@ class TestTenMonth(unittest.TestCase):
         second = second_stage_budget(633, regular_hours=633)
         combined = combined_ten_month_budget(regular, second)
         self.assertTrue(combined["compliant"], combined["violations"])
+
+
+class TestDecimalContext(unittest.TestCase):
+    """Importing the model must not mutate the caller's decimal context."""
+
+    def test_import_preserves_precision_and_threshold(self) -> None:
+        script = (
+            "import decimal\n"
+            "decimal.getcontext().prec = 10\n"
+            "import financial_model\n"
+            "print(decimal.getcontext().prec)\n"
+            "print(financial_model.rate_threshold_for_cost_cap())\n"
+        )
+        env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parent))
+        output = subprocess.check_output(
+            [sys.executable, "-c", script], text=True, env=env
+        ).splitlines()
+        self.assertEqual(output[0], "10")
+        self.assertEqual(Decimal(output[1]), Decimal("50.12531328320802005012531328"))
 
 
 if __name__ == "__main__":
