@@ -9,8 +9,8 @@
 | [portal-field-mapping.md](portal-field-mapping.md) | Offizielle Fragen, Wortlimits, Antwortzuordnung, Portal-Unbekannte | READY_WITH_PORTAL_CHECK |
 | [six-month-development-plan.md](six-month-development-plan.md) | 950-h-Plan, 850-h-Alternative, Deliverables, Tests, Risiken | DELTA_VALIDATED |
 | [budget-final.md](budget-final.md) | Baseline 950 h, 850-Variante, 800-Sensitivität, Q3/Q3b, Cash-Flow, De-minimis | DELTA_VALIDATED |
-| [lora-research-extension-2026-11-19.md](lora-research-extension-2026-11-19.md) | Optionaler RF1-LoRA-Vergleich, offene Nachnutzungsartefakte, Budget-/Offline-Gate | PROPOSED / NOT_RUN |
-| [local-llm-evidence-strategy-2026-11-20.md](local-llm-evidence-strategy-2026-11-20.md) | Parallele LoRA-Forschung, Offline-Nachweis, getrennte Homelab-Vorarbeit | PROPOSED / NOT_RUN |
+| [lora-research-extension-2026-11-19.md](lora-research-extension-2026-11-19.md) | Optionaler RF1-Vergleich (PX-51 Delta), offene Nachnutzungsartefakte, Budget-/Offline-Gate | PROPOSED / NOT_RUN |
+| [local-llm-evidence-strategy-2026-11-20.md](local-llm-evidence-strategy-2026-11-20.md) | Parallele RF1-Forschung (PX-51 Delta), Offline-Nachweis, getrennte Homelab-Vorarbeit | PROPOSED / NOT_RUN |
 | [revalidation-offline-rf1-2026-11-20.md](revalidation-offline-rf1-2026-11-20.md) | Dokumentarischer Abgleich der aktuellen Fassung | DELTA_VALIDATED_WITH_BLOCKERS |
 | [revalidation-lora-2026-11-19.md](revalidation-lora-2026-11-19.md) | Delta-Prüfung (vorherige Reviews gelten nur für ihre Basis-SHAs) | DELTA_VALIDATED_WITH_BLOCKERS |
 | [innovation-evidence.md](innovation-evidence.md) | Prior Art, Abgrenzung, belegte vs. getestete Aussagen | DELTA_VALIDATED |
@@ -30,7 +30,7 @@
 | [Review Gründungsstrategie](../decision/review-founder-strategy-2026-11-13.md) | Unabhängige Reviews A/B, Residual LOW | PASS (bedingt) |
 | [Post-Selection-Gründungsplan](../decision/post-selection-founding-plan.md) | Finanzamt, ESG/§16c, GZ, Tragfähigkeit, Liquidität | EXTERNAL_CONFIRMATION_REQUIRED |
 
-**Hinweis zum Delta:** Die historischen A/B-PASS-Berichte gelten für die damaligen SHAs; die neue Fassung hat eine eigene dokumentarische Revalidierung, keine neue unabhängige Förderzusage. Der RF1-LoRA-Vergleich ist optional und ohne zusätzlichen Förderbetrag; RF1 ausschließlich lokal; frühere Cloud-Referenzoption durch die aktuelle Offline-Abgrenzung ersetzt. Externe Kostenklärung bleibt für eine eventuelle spätere, separat freigegebene Änderung offen. Die mögliche Veröffentlichung nachnutzbarer RF1-Werkzeuge ist ein zusätzlicher Gemeinwohlbeitrag, kein zweites Förderprojekt. [Revalidierung des Offline-Deltas vom 20.11.2026](revalidation-offline-rf1-2026-11-20.md).
+**Hinweis zum Delta:** Die historischen A/B-PASS-Berichte gelten für die damaligen SHAs; die neue Fassung hat eine eigene dokumentarische Revalidierung, keine neue unabhängige Förderzusage. Der RF1-Vergleich (PX-51 Delta) ist optional und ohne zusätzlichen Förderbetrag; RF1 ausschließlich lokal; frühere Cloud-Referenzoption durch die aktuelle Offline-Abgrenzung ersetzt. Externe Kostenklärung bleibt für eine eventuelle spätere, separat freigegebene Änderung offen. Die mögliche Veröffentlichung nachnutzbarer RF1-Werkzeuge ist ein zusätzlicher Gemeinwohlbeitrag, kein zweites Förderprojekt. [Revalidierung des Offline-Deltas vom 20.11.2026](revalidation-offline-rf1-2026-11-20.md).
 
 **Gate:** `READY_WITH_EXPLICIT_BLOCKERS` für den Portal-Preflight — Text und Feldvorlage sind vorbereitet; entschieden sind Lizenz (Apache-2.0), Stunden (950), Second Stage (Ja) und die Q19-Zusagen. Offen sind nur der authentifizierte Live-Abgleich, die Portal-Stammdaten A2–A5, De-minimis/Kapazität/Liquidität (M6–M8) und der **Stichtag** aus Q2 (Registrierung vor Förderbeginn geplant). **Keine Einreichung ohne Owner-Freigabe.**
 

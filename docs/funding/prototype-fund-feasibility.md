@@ -1,5 +1,7 @@
 # Prototype-Fund-Machbarkeit (Förderlinie Innovation) — quellenbasierte Einschätzung
 
+> **Namenshinweis (28.11.2026):** Der aktuelle RF1-Vergleich heißt PX-51 Delta (Protokollsteuerung); LoRA/Weightspace bleibt historische Vergleichsforschung.
+
 **Datum:** 13.11.2026 · Alle Förderangaben am 13.11.2026 aus offiziellen Quellen abgerufen und hier zitiert. Interpretationen sind als solche markiert. **Keine Förderzusage oder Förderfähigkeit wird behauptet.**
 
 ## 1. Verifizierte Rahmenbedingungen (offizielle Quellen)
@@ -57,7 +59,7 @@
 | Scope-Risiko 6 Monate (Detektion ohne Lizenzbasis) | hoch→mittel | Spec §5: Detektionsminimum auf Vordruckklasse; Scans out-of-scope; RF-abhängige Messziele statt Feature-Versprechen |
 | Second-Stage-Konzept-Pflicht | niedrig | Konzept (Nutzung/Community) in Bewerbung mitdenken; optional deklarieren |
 
-### 4a. Aktualisierung 19.11.2026 — RF1-LoRA/Cloud
+### 4a. Aktualisierung 19.11.2026 — RF1 (PX-51 Delta)/Cloud
 
 Der eng an die FIM-Disambiguierung gebundene optionale Modellvergleich stärkt die Hypothese ressourcenschonender lokaler Infrastruktur; keine neue KI-Grundlagenforschung und keine Förderzusage. Laut https://www.prototypefund.de/foerderlinien liegt der Richtwert für Softwareentwicklung in Innovation bei 80 % (kein starres Kriterium). Laut https://www.prototypefund.de/faq kann KI Werkzeug sein, aber eigenverantwortliche Entwicklungsarbeit nicht ersetzen; erforderliche Programmierkenntnisse müssen vorliegen. Cloud-Rechenmiete ist von Fremdimplementierung zu unterscheiden. Förderbasis sind Personalkosten und pauschal 5 % Gemeinkosten auf PK; keine separate GPU-/API-Kostenerstattung bestätigt. Klärung mit Projektträger vor jeder Ausgabe und keine Antragserhöhung. Details: [RF1-Ergänzungsblatt](application/lora-research-extension-2026-11-19.md).
 

@@ -1,5 +1,7 @@
 # Innovations- und Wettbewerbsprüfung — FormBridge
 
+> **Namenshinweis (28.11.2026):** Der aktuelle RF1-Vergleich heißt PX-51 Delta (Protokollsteuerung); LoRA/Weightspace bleibt historische Vergleichsforschung.
+
 **Stand:** 13.11.2026 · **Grundlage:** [Prior-Art-Audit](../../research/prior-art-audit.md), [Innovationsbewertung](../../research/innovation-assessment.md), [Referenzfall](../../research/reference-case-wohngeld.md), [technische Spezifikation](../../research/technical-specification.md)
 **Zweck:** Belegte Aussagen von Hypothesen trennen. Keine weltweite Erstmaligkeitsbehauptung.
 

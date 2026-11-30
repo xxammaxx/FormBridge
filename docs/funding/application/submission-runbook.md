@@ -31,7 +31,7 @@ Erwartet: Branch `main` (seit 25.11.2026 konsolidiert), Working Tree clean, **10
 - [ ] O1 Lizenz; O2 Stunden (950/850); O3 Second Stage; O4 Projektfassung; O5 Q2-Anfrage.
 - [ ] Persönliche Felder ergänzt; keine Platzhalter mehr im Portaltext.
 - [ ] Q3/Q3b als offen dokumentiert; keine 47.500-€-Planung ohne Q3.
-- [ ] RF1-LoRA-Delta geprüft (optional, keine zusätzliche Förderung, keine Vorabimplementierung); RF1 ausschließlich lokal, keine gemieteten GPU-Referenzläufe oder Inferenz-API-Ausgaben; externe Entwicklungshilfe nur eigenverantwortlich geprüft, ohne Formulardaten. [Offline-Nachweisplan](local-llm-evidence-strategy-2026-11-20.md).
+- [ ] RF1 (PX-51 Delta) geprüft (optional, keine zusätzliche Förderung, keine Vorabimplementierung); RF1 ausschließlich lokal, keine gemieteten GPU-Referenzläufe oder Inferenz-API-Ausgaben; externe Entwicklungshilfe nur eigenverantwortlich geprüft, ohne Formulardaten. [Offline-Nachweisplan](local-llm-evidence-strategy-2026-11-20.md).
 
 ## 2. Portal öffnen
 

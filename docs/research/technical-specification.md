@@ -1,5 +1,7 @@
 # FormBridge — Technische Forschungsspezifikation (eigenständiges Modul)
 
+> **Namenshinweis (28.11.2026):** Der aktuelle RF1-Vergleich heißt PX-51 Delta (Protokollsteuerung); LoRA/Weightspace bleibt historische Vergleichsforschung.
+
 **Datum:** 13.11.2026 · **Charakter:** Spezifikation für ein künftig zu entwickelndes, unabhängiges Infrastruktur-Modul. **KEINE Implementierungsanweisung** für das Feldexa-2.0-Produkt und keine Vorab-Förderleistung. Referenzhypothesen: `innovation-assessment.md`.
 
 > **Vorarbeit-Hinweis (Validierung 13.11.2026):** Die Ein-Schema-Normalisierung von S00000159V1.4 (Defektnachweis 170 Fehler + validierende Instanz) ist **bereits als Forschungsvorarbeit** im Referenzfall nachgewiesen (`../research/reference-case-wohngeld.md`) und zählt **nicht** als Förderleistung. Fördergegenstand in Monat 1 (RF2) ist daraus abgegrenzt: das **deterministische Normalisierungswerkzeug**, dessen CI-Automatisierung und der **Korpus von ≥ 3 amtlichen FIM-XSDs im Förderkern (Spec-Forschungsziel ≥ 5; 5 als Stretch)** mit vollständigen Reparaturprotokollen — nicht die bereits dokumentierte Ein-Schema-Analyse.

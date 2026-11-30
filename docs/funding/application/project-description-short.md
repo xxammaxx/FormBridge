@@ -1,5 +1,7 @@
 # FormBridge — Kurzbeschreibung
 
+> **Namenshinweis (28.11.2026):** Der aktuelle RF1-Vergleich heißt PX-51 Delta (Protokollsteuerung); LoRA/Weightspace bleibt historische Vergleichsforschung.
+
 ## Kurzfassung
 
 FormBridge ist eine geplante freie Software-Infrastruktur für statische, nicht interaktive deutsche Behördenformulare. Sie erkennt Formularfelder in born-digitalen PDFs und schlägt nachvollziehbare Zuordnungen zu versionierten FIM-Datenfeldern vor. Parallel zur Modulentwicklung prüft ein optionaler Vergleich, ob direkt berechnete LoRA-Adapter kleine, ausschließlich lokal ausgeführte Modelle auf vorhandener Hardware für die semantische Zuordnung verbessern. Der Pflicht-Regelkern bleibt ohne Modell nutzbar. Eigene daraus entstehende Analyse-, Adapter- und Testwerkzeuge sollen offen veröffentlicht werden, damit auch andere Digitalisierungsprojekte lokale Modelle gezielt und überprüfbar anpassen können. Unsichere Fälle werden ausdrücklich als `UNKNOWN` markiert und menschlich geprüft. Ein versioniertes Provenienz-Manifest und ein unabhängiger Verifier machen Quelle, Schema-Version, Koordinaten und Review-Entscheidungen prüfbar. FormBridge ist als Bibliothek und CLI für Entwickler*innen freier Verwaltungssoftware angelegt; eine Endnutzer-App oder ein Behördenanschluss ist nicht Teil des Vorhabens.
