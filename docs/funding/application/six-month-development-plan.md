@@ -211,7 +211,7 @@ Wird ein Muss-Kriterium nicht erreicht, wird das im Abschlussbericht als Abweich
 - `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, Lizenz (Owner-Entscheidung; Empfehlung Apache-2.0).
 - Release `v0.1.0` mit reproduzierbarem Testlauf und Hash.
 
-**FOSS-Umfang:** Nur selbst erstellte Code-/Dokumentationsergebnisse werden unter eine OSI-Lizenz gestellt. Amtliche PDFs/XSDs und abgeleitete FIM-Metadaten werden nicht redistribuiert, sondern per URL/Hash referenziert, solange die Rechte nicht geklärt sind. Eigene Regeldefinitionen und Manifest bleiben FOSS; FIM-IDs und abgeleitete Metadaten werden nur nach Rechteklärung redistribuiert.
+**FOSS-Umfang:** Nur selbst erstellte Code-/Dokumentationsergebnisse werden unter eine OSI-Lizenz gestellt. Amtliche PDFs/XSDs werden nicht redistribuiert, sondern per URL/Hash referenziert. Der abgeleitete FIM-Metadatenindex ist als faktischer Metadaten-Index im Repository veröffentlicht; seine Nutzungsrechte sind nicht abschließend geklärt, und er ist von der Projektlizenz ausgenommen. Eine über das Repository hinausgehende Redistribution erfolgt nicht, solange die Rechte nicht geklärt sind. Eigene Regeldefinitionen und Manifest bleiben FOSS.
 
 ## 9. Abgrenzung und Förderbedingungen
 

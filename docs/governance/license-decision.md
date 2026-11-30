@@ -2,7 +2,7 @@
 
 **Analyse:** 13.11.2026 · **Entscheidung des Eigentümers:** 25.11.2026 · **Status:** `DECIDED`
 
-**Entschieden: Apache-2.0.** Der vollständige Lizenztext liegt als [`LICENSE`](../../LICENSE) im Wurzelverzeichnis (kanonischer Apache-2.0-Text, 202 Zeilen, SHA-256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`), SPDX-Kennung `Apache-2.0`, Copyright-Zeile: „Copyright 2026 xxammaxx“. Die Lizenz gilt für **eigene** Inhalte dieses Repositories. Amtliche Quellen (Fürther Wohngeld-PDF, FIM-XSD) und der daraus extrahierte FIM-Metadatenindex bleiben ausgenommen (siehe „Drittmaterial bleibt außen vor“).
+**Entschieden: Apache-2.0.** Der vollständige Lizenztext liegt als [`LICENSE`](../../LICENSE) im Wurzelverzeichnis (kanonischer Apache-2.0-Text, 202 Zeilen, SHA-256 `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`), SPDX-Kennung `Apache-2.0`, Copyright-Zeile: „Copyright 2026 xxammaxx“. Die Lizenz gilt für **eigene** Inhalte dieses Repositories. Amtliche Quellen (Fürther Wohngeld-PDF, FIM-XSD) und der daraus extrahierte FIM-Metadatenindex bleiben von der Lizenz ausgenommen (siehe „Drittmaterial bleibt außen vor“); der Index ist im Repository veröffentlicht, seine Nutzungsrechte sind nicht abschließend geklärt.
 
 ## Entscheidungsgrundlage: Apache-2.0
 
