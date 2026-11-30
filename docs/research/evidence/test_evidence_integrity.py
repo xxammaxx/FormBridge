@@ -23,8 +23,11 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 EVIDENCE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATASET = os.path.join(EVIDENCE_DIR, "reference-dataset.json")
@@ -33,6 +36,7 @@ INSTANCE = os.path.join(EVIDENCE_DIR, "synthetic-instance.xml")
 MANIFEST = os.path.join(EVIDENCE_DIR, "EVIDENCE.md")
 
 ID_PATTERN = re.compile(r"[FG]\d{8}V\d+\.\d+")
+EMAIL_PATTERN = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 CLASSIFICATIONS = {
     "MAPPED", "CONTEXT_REQUIRED", "VALUE_CODELIST", "STRUCTURAL_EXPANSION",
     "STRUCTURAL_MISMATCH", "AMBIGUOUS_SEMANTIC", "COVERAGE_GAP", "UNMATCHED",
@@ -157,7 +161,7 @@ class FimIndexTest(unittest.TestCase):
             with self.subTest(id=node.get("id"), path=node.get("path")):
                 self.assertEqual(set(node), allowed)
                 self.assertIn(node["kind"], {"group", "field", "builtin"})
-                self.assertRegex(node["id"], ID_PATTERN)
+                self.assertIsNotNone(ID_PATTERN.fullmatch(node["id"]))
                 self.assertTrue(node["path"].startswith("/"))
                 self.assertTrue(node["path"].endswith(node["id"]))
                 self.assertTrue(node["label"].strip())
@@ -207,13 +211,13 @@ class SyntheticInstanceTest(unittest.TestCase):
         for child in children:
             name = child.tag.split("}")[1]
             self.assertTrue(name.startswith("G"), name)
-            self.assertRegex(name, ID_PATTERN)
+            self.assertIsNotNone(ID_PATTERN.fullmatch(name))
 
     def test_element_ids_match_documented_pattern(self):
         self.assertEqual(len(self.element_ids), 99)
         self.assertEqual(len(set(self.element_ids)), 99)
         for element_id in self.element_ids:
-            self.assertRegex(element_id, ID_PATTERN)
+            self.assertIsNotNone(ID_PATTERN.fullmatch(element_id))
 
     def test_every_element_exists_in_the_fim_index(self):
         unknown = sorted(set(self.element_ids) - self.index_ids)
@@ -224,6 +228,14 @@ class SyntheticInstanceTest(unittest.TestCase):
         joined = " ".join(value for value in values if value)
         for marker in ("Mustermann", "Mustergeb", "Musterstadt"):
             self.assertIn(marker, joined)
+
+    def test_email_values_are_example_domains(self):
+        for element in self.root.iter():
+            for email in EMAIL_PATTERN.findall(element.text or ""):
+                self.assertTrue(
+                    email.lower().endswith(("@example.com", "@example.org", "@example.net")),
+                    "non-example email in synthetic instance",
+                )
 
 
 class EvidenceManifestTest(unittest.TestCase):
@@ -241,14 +253,44 @@ class EvidenceManifestTest(unittest.TestCase):
             with self.subTest(artifact=name):
                 self.assertIn(name, rows, f"{name} fehlt im Hashregister von EVIDENCE.md")
 
+    def _assert_artifact_matches(self, name, path, rows):
+        self.assertIn(name, rows)
+        expected = rows[name]
+        self.assertEqual(_sha256(path), expected["sha256"], "SHA-256 weicht ab")
+        self.assertEqual(os.path.getsize(path), expected["bytes"], "Bytegröße weicht ab")
+
     def test_hashes_match_files(self):
         rows = _manifest_hashes()
         for name, path in self.ARTIFACTS.items():
             with self.subTest(artifact=name):
-                self.assertIn(name, rows)
-                expected = rows[name]
-                self.assertEqual(_sha256(path), expected["sha256"], "SHA-256 weicht ab")
-                self.assertEqual(os.path.getsize(path), expected["bytes"], "Bytegröße weicht ab")
+                self._assert_artifact_matches(name, path, rows)
+
+    def test_manifest_line_counts_match(self):
+        rows = _manifest_hashes()
+        for name, path in self.ARTIFACTS.items():
+            with self.subTest(artifact=name):
+                text = Path(path).read_text(encoding="utf-8")
+                self.assertEqual(len(text.splitlines()), rows[name]["lines"])
+
+    def test_tampered_artifact_copy_is_detected(self):
+        rows = _manifest_hashes()
+        with tempfile.TemporaryDirectory() as tmp:
+            copy_path = os.path.join(tmp, "reference-dataset.json")
+            shutil.copyfile(DATASET, copy_path)
+            with open(copy_path, "r+b") as handle:
+                first = handle.read(1)
+                handle.seek(0)
+                handle.write(b"X" if first != b"X" else b"Y")
+            with self.assertRaises(AssertionError):
+                self._assert_artifact_matches("reference-dataset.json", copy_path, rows)
+
+    def test_altered_manifest_is_detected(self):
+        rows = _manifest_hashes()
+        altered = dict(rows)
+        altered["reference-dataset.json"] = dict(rows["reference-dataset.json"])
+        altered["reference-dataset.json"]["sha256"] = "0" * 64
+        with self.assertRaises(AssertionError):
+            self._assert_artifact_matches("reference-dataset.json", DATASET, altered)
 
     def test_manifest_documents_reproduction_not_redistribution(self):
         with open(MANIFEST, encoding="utf-8") as handle:
