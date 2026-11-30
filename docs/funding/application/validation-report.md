@@ -31,13 +31,25 @@ Vollständige Nachprüfung des `main`-Code-Stands `fbeffda` gegen einen frischen
 | Tests | **109/109 PASS** (`python3 -m unittest discover -s docs/funding/decision/validation -p 'test_*.py' -q`) |
 | Relative Links (Markdown, Branch-Baum) | **251 geprüft, 0 gebrochen** |
 | Wortzahlen §1–§18 | nachgezählt mit der in [application-final-de.md](application-final-de.md) dokumentierten Zählregel; alle Abschnitte innerhalb der Limits |
-| Owner-Texte §11 (E1) / §14 (E5) | **final** (25.11.2026): 77/100 bzw. 83/100 Wörter, Status FINAL, Platzhalter entfernt; synchronisiert in `portal-field-mapping.md`, `portal-preflight-2026-11-14.md`, `owner-checklist.md` |
+| Owner-Texte §11 (E1) / §14 (E5) | **historisch (25.11.2026): 77/100 bzw. 83/100 Wörter; aktuell 78/100 bzw. 86/100** (Delta-Revalidierung `394d7a3`), Status FINAL, Platzhalter entfernt; synchronisiert in `portal-field-mapping.md`, `portal-preflight-2026-11-14.md`, `owner-checklist.md` |
 | Owner-Entscheidungen §12 (E2/E3), §13 (E4), §15 (S1), §18 (Q19a/b) | **final** (25.11.2026): E2 = Nein (E3 entfällt, Vorlagetext 11 W.), 950 h, Second Stage = Ja (§16/§17 final), beide Q19-Zusagen erteilt |
 | Evidenz-Integritätssuite | **19/19 PASS** (`python3 -m unittest discover -s docs/research/evidence -p 'test_*.py' -q`); Hashregister in [EVIDENCE.md](../../research/evidence/EVIDENCE.md) |
 | Q5/E3-Wortzahl | **31 W. inkl. Platzhalterhinweis (11 W. Antworttext) / 60** — einheitlich in application-final-de.md, portal-field-mapping.md, portal-preflight-2026-11-14.md |
 | Überschriebene Abweichungen | frühere Zahlen aus älteren Baselines (`§2 97`, `§3 169`, `§4 133`, `Q5 21` als Fehlzählung) sind in [portal-field-mapping.md](portal-field-mapping.md) durch die verifizierten Werte ersetzt; der Preflight-Snapshot kennzeichnet seine Zahlen als historisch |
 
 Diese Nachführung ändert keine Bewertung, keine Frist und keine Förderzusage; sie beseitigt ausschließlich Zahlen- und Baseline-Drift zwischen den Dokumenten.
+
+## 0c. Delta-Revalidierung fbeffda → 394d7a3 (2026-11-30)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Finanztests | **120/120 PASS** unter Python 3.14.8 und 3.11.17, `-W error -X dev` |
+| Evidenztests | **23/23 PASS** unter Python 3.14.8 und 3.11.17, `-W error -X dev` |
+| Linkcheck | 251 relative Links, 0 gebrochen, 0 defekte Anker |
+| Szenario-Golden | `format_scenario_table()` byte-gleich `validation/scenario-report.md` |
+| Wortzahlen | 13/13 Abschnitte innerhalb der Limits; §2 93/100, §4 168/175, §5 88/100, §11 78/100, §14 86/100, §16 98/175 |
+| Beträge | Keine Änderung an 47.381,25 / 47.500 / 49.875 / 2.375 / 2.493,75 / 31.570,87 / 31.620,75 / 79.170,15 / 83.337 / 633 / 634 / 850 / 950 h in `docs/funding/application/`; Deltas nur RF1-Bezeichnung, Wortzahlen, V5-Scope und Statusachsen |
+| application-final-de.md | auf diesem Branch unverändert (`git diff --quiet main -- docs/funding/application/application-final-de.md` = 0) |
 
 ## 1. Was geprüft wurde
 
