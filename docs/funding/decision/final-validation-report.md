@@ -10,7 +10,7 @@
 | **V2** Technische Aussagen | **PASS** — FIM-Index 640 = 185 Gruppen + 88 Felder (+367 builtin); RF1/LoRA durchgängig `PROPOSED / NOT_RUN` |
 | **V3** PDF/XSD-Evidenz | **PASS** — Evidenzsuite 19/19; alle drei SHA-256 aus dem Hashregister stimmen |
 | **V4** Doku- und Link-Konsistenz | **PASS** — `main` 251 relative Links und 0 defekte Anker; `gh-pages` 6 Asset-Referenzen, 0 gebrochen |
-| **V5** Lizenz und Datenschutz | **PASS** — `LICENSE` Apache-2.0 (11.358 B), GitHub `spdx_id = Apache-2.0`; 427 Blobs der Historie: 0 Geheimnisse, keine unerwarteten personenbezogenen Daten |
+| **V5** Lizenz und Datenschutz | **PASS** — `LICENSE` Apache-2.0 (11.358 B), GitHub `spdx_id = Apache-2.0`; Baseline `a0737ad` (2026-11-30): 394 Blob-IDs im Baum / 441 über alle damaligen Refs, 0 Geheimnisse; Scan nur Blob-Inhalte, Commit-Metadaten mit persönlicher Autor-Adresse in 66 Commits über alle damaligen Refs (50 in der a0737ad-Historie; Adresse nicht genannt) |
 | **V6** Unabhängigkeit und B3-Grenze | **PASS** — 0 Produktcode-Dateien; 3 Python-Dateien ausschließlich Finanzmodell/-tests und Evidenzprüfung; ADR-001 unverändert |
 | **V7** Förder- und Antragsintegrität | **PASS** — 109/109 Finanztests; alle wortlimitierten Abschnitte innerhalb der Limits; 0 `OWNER_*`-Platzhalter; M1–M9 beantwortet; LIC/HOURS/SECOND_STAGE/A1/A4/A5/B2 final bzw. entschieden |
 | **V8** Öffentliche Website | **PASS** — `node --check` OK, `demo.test.cjs` 2/2, 7 `blob/main/...`-Links lösen auf, letzter Actions-Lauf = success |
