@@ -3,6 +3,19 @@
 **Stand:** 20.11.2026 (RF1-Offline-Nachweis) · **Status Bewerbungspaket:** `READY_FOR_OWNER_INPUT` · **Status Portal-Preflight:** `READY_WITH_EXPLICIT_BLOCKERS` · **Frist:** 30.11.2026, 15:00 Uhr MEZ
 **Review-PASS Bewerbungspaket:** `9ed862253da0be133157540ae0891d26bf65ade9` (Basis) · **Gründungs-Delta:** `d062d9db` ([Review](../decision/review-founder-strategy-2026-11-13.md)) · **Readiness-Delta:** `ef968f9` — Reviewer A/B **PASS**, Status `READY_WITH_EXPLICIT_BLOCKERS` ([Review](review-application-readiness-2026-11-14.md))
 
+## Statusachsen
+
+Die Achsen sind unabhängig; es gibt keine Gesamthierarchie zwischen ihnen.
+
+| Achse | Token | Bedeutung | Geltungsbereich |
+|---|---|---|---|
+| Paketstatus | `READY_FOR_OWNER_INPUT` | Bewerbungspaket vor Owner-Freigabe | application/README.md |
+| Dokumentgate | `READY_FOR_PORTAL_FIELDS` | Bewerbungstext/Feldvorlage portalfertig | application-final-de.md; validation-report.md:6 |
+| Portal-Preflight | `READY_WITH_EXPLICIT_BLOCKERS` | Portalvorbereitung mit ausdrücklich benannten Blockern | application/README.md; portal-preflight-2026-11-14.md |
+| Förderempfehlung | `CONDITIONAL_GO` | Förderempfehlung F3 unter Bedingungen | decision-report.md:7 |
+| Entscheidungs-Gate | `VALIDATED_WITH_OPEN_QUESTIONS` | Finanzkern geprüft, Q3/Q3b offen | decision/final-validation-report.md:23,127 |
+| Prüfstatus | `PASS` / `PASS_WITH_BLOCKERS` / `DELTA_VALIDATED_WITH_BLOCKERS` | Review-/Revalidierungsstatus | review-report.md; validation-report.md:24; revalidation-*.md |
+
 | Dokument | Zweck | Status |
 |---|---|---|
 | [application-final-de.md](application-final-de.md) | Vollständiger deutscher Bewerbungstext mit Wortlimits; **§11–§15 und §18 final**, keine Textplatzhalter mehr; offen sind nur die Portal-Stammdaten A2–A5 | READY_FOR_PORTAL_FIELDS |
