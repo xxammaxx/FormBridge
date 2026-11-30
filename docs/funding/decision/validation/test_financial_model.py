@@ -613,6 +613,28 @@ class TestTenMonth(unittest.TestCase):
         self.assertTrue(combined["compliant"], combined["violations"])
 
 
+class TestRateThresholdLimits(unittest.TestCase):
+    """Characterize the exact-but-unrounded rate threshold."""
+
+    def test_project_constants_threshold_is_compliant(self) -> None:
+        for cap, hours in ((D("50000.00"), 950), (D("33337.00"), 634)):
+            rate = rate_threshold_for_cost_cap(hours=hours, cost_cap=cap)
+            self.assertTrue(
+                compute_budget(hours, rate=rate, rate_proof=True, cost_cap=cap).compliant
+            )
+            self.assertFalse(
+                compute_budget(
+                    hours, rate=rate + D("0.01"), rate_proof=True, cost_cap=cap
+                ).compliant
+            )
+
+    def test_fractional_cent_cap_limitation_is_documented(self) -> None:
+        cap = D("21.006")
+        rate = rate_threshold_for_cost_cap(hours=1, cost_cap=cap)
+        budget = compute_budget(1, rate=rate, rate_proof=True, cost_cap=cap)
+        self.assertIn("total_cost_cap_exceeded", budget.violations)
+
+
 class TestDecimalContext(unittest.TestCase):
     """Importing the model must not mutate the caller's decimal context."""
 

@@ -412,10 +412,12 @@ def rate_threshold_for_cost_cap(
     overhead_rate: Decimal | str | int = STANDARD_OVERHEAD_RATE,
     cost_cap: Decimal | str | int = MAX_COST_REGULAR,
 ) -> Decimal:
-    """Highest hourly rate at which 1.05 * hours * rate still fits the cost cap.
+    """Exact, unrounded real threshold for 1.05 * hours * rate = cost cap.
 
-    Exact, unrounded threshold.  For 950 h and 50,000 EUR this is
-    50,000 / (950 * 1.05) = 50.1253132832... EUR/h.
+    For 950 h and 50,000 EUR this is 50,000 / (950 * 1.05) =
+    50.1253132832... EUR/h.  Because PK and GK are rounded to cents, this
+    threshold is not a guarantee of cent-level compliance for every cap;
+    the binding check is ``compute_budget(...).compliant``.
     """
 
     if isinstance(hours, bool) or not isinstance(hours, int):
