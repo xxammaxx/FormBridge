@@ -616,6 +616,62 @@ class TestTenMonth(unittest.TestCase):
         self.assertTrue(combined["compliant"], combined["violations"])
 
 
+class TestInputHardening(unittest.TestCase):
+    """Invalid Decimal/float/NaN/Infinity inputs must raise ModelError."""
+
+    def test_float_and_bool_inputs_raise(self) -> None:
+        for call in (
+            lambda: compute_budget(950, rate=0.1 + 0.2),
+            lambda: compute_budget(950, overhead_rate=0.05),
+            lambda: compute_budget(950, prior_deminimis=0.05),
+            lambda: compute_budget(950, cost_cap=50000.0),
+            lambda: compute_budget(950, funding_communication_cap=47500.0),
+            lambda: compute_budget(950, rate=True),
+            lambda: compute_budget(950, hours_cap=950.9),
+        ):
+            with self.subTest(call=call):
+                with self.assertRaises(ModelError):
+                    call()
+
+    def test_non_finite_and_invalid_text_raise(self) -> None:
+        for kwargs in (
+            {"rate": Decimal("NaN")},
+            {"rate": Decimal("Infinity")},
+            {"overhead_rate": Decimal("NaN")},
+            {"overhead_rate": Decimal("Infinity")},
+            {"prior_deminimis": Decimal("NaN")},
+            {"prior_deminimis": Decimal("Infinity")},
+            {"cost_cap": Decimal("Infinity")},
+            {"funding_communication_cap": Decimal("Infinity")},
+            {"rate": "abc"},
+            {"overhead_rate": "abc"},
+            {"prior_deminimis": "abc"},
+            {"cost_cap": "abc"},
+            {"funding_communication_cap": "abc"},
+        ):
+            with self.subTest(kwargs=kwargs):
+                with self.assertRaises(ModelError):
+                    compute_budget(950, **kwargs)
+
+    def test_sub_cent_prior_is_rejected(self) -> None:
+        for value in ("299999.999", "260000.005"):
+            with self.subTest(value=value):
+                with self.assertRaises(ModelError):
+                    compute_budget(950, prior_deminimis=value)
+
+    def test_second_stage_rejects_non_integer_hours(self) -> None:
+        for value in ("633", None):
+            with self.subTest(value=value):
+                with self.assertRaises(ModelError):
+                    second_stage_budget(value)  # type: ignore[arg-type]
+
+    def test_huge_hours_is_model_error_but_large_int_returns_budget(self) -> None:
+        with self.assertRaises(ModelError):
+            compute_budget(10**40)
+        budget = compute_budget(10**6)
+        self.assertIn("hours_cap_exceeded", budget.violations)
+
+
 class TestScenarioReport(unittest.TestCase):
     """Golden table and stable scenario ordering."""
 
