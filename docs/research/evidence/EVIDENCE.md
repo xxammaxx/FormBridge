@@ -15,6 +15,8 @@
 
 ## Hashregister der lokalen Artefakte (Stand 25.11.2026)
 
+**Zeilendefinition:** Zeilen = logische Zeilen (`len(text.splitlines())`); die drei Artefakte enden ohne abschließenden Zeilenumbruch, daher liefert `wc -l` jeweils 1 weniger.
+
 Diese Tabelle ist die **Quelle der Wahrheit** für die Unverändertheit der veröffentlichten Forschungsartefakte. Sie wird automatisiert geprüft:
 
 ```bash
