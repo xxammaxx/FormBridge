@@ -1,5 +1,7 @@
 # Validierungsbericht — Deep Research Förderbedingungen (V1–V8)
 
+> **Testzahl-Hinweis (N1, 30.11.2026):** Die 109/19-Angaben in diesem Dokument sind historisch (Stand 13./14./19.11.2026). Aktuell: 120 Finanztests + 23 Evidenztests (143).
+
 **Datum:** 13.11.2026 · **Gegenstand:** Verifizierung der Förderregeln-Forschung (funding-rules-verified-2026.md, financial-model.md, eligibility-decision-tree.md, remaining-questions.md) · **Gate-Charakter:** PASS nur bei vollständiger, unabhängiger Bestätigung; offene Punkte bleiben UNKNOWN.
 
 > **Aktueller Stand (Revalidierungsrunde 3, 13.11.2026):** Das frühere Testskript war **nicht im Repository archiviert**; die berichteten „56/57" waren daher nicht reproduzierbar. Revision 4 ersetzt sie durch eine archivierte, vollständige Suite mit **109/109 PASS** ([`validation/test-output.txt`](validation/test-output.txt)). Zusätzlich korrigiert: Second-Stage-31.650-€-Fehler, 10-Monats-Option, rollierende De-minimis-Frist, 3-Jahres-Aufbewahrung, RepairProbe-Testzahl (24 vs. 44). Die unabhängigen Reviews A/B der Runde 3 stehen in [`review-A-financial-2026-11-13.md`](review-A-financial-2026-11-13.md) und [`review-B-funding-2026-11-13.md`](review-B-funding-2026-11-13.md); die Zusammenfassung in [`final-validation-report.md`](final-validation-report.md). V1–V8 unten sind **historisch** und gelten nur, soweit sie nicht durch R3 überschrieben sind.

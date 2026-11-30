@@ -55,7 +55,7 @@
 2. Q2-Antwort liegt vor (oder Owner akzeptiert konservative Variante A ohne Bestätigung).
 3. Stunden/Lizenz/Second Stage entschieden.
 4. Portal-Login + Live-Abgleich; Platzhalter ersetzen.
-5. Final-Check: 109/109 Tests, 0 Links, Q19, Wortlimits.
+5. Final-Check: 120/23 Tests (120 Finanztests + 23 Evidenztests), 0 Links, Q19, Wortlimits.
 6. **READY_FOR_FINAL_APPROVAL**.
 7. Einreichung durch Owner.
 

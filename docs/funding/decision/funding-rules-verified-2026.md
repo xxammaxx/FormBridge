@@ -29,7 +29,7 @@
 | F1.8 950 h / 50 €/h solo; 1.900 h / 95.000 € Team | Handbuch Frage 14; FAQ Förderung 01 | HANDBUCH-/FAQ-ERLÄUTERUNG; keine RL-Stundengrenze |
 | F1.9 Höherer Stundensatz nur mit Rechnungsnachweis; in der Second Stage 50 €/h Cap | FAQ Förderung 01 | FAQ-ERLÄUTERUNG |
 | F1.10 47.500 € „Maximalfördersumme" = 950 h × 50 € | FAQ Förderung 01; Handbuch Frage 14; Innovationsseite | **Kommunikationsgröße**, keine aus RL Nr. 5 ableitbare Förderobergrenze; **W2/Q3** |
-| F1.11 Strenge Rechnung bei 950 h + 5 % GK: **47.381,25 €** | [Finanzmodell v4](financial-model.md) Szenario B | ABGELEITET; 109/109 Tests |
+| F1.11 Strenge Rechnung bei 950 h + 5 % GK: **47.381,25 €** | [Finanzmodell v4](financial-model.md) Szenario B | ABGELEITET; 120/23 Tests (aktuell; Revision 4: 109/109) |
 | F1.12 Absolute Untergrenze ohne GK: **45.125,00 €** | Szenario A | ABGELEITET |
 | F1.13 10-Monats-Option: Gesamtkosten 83.337 €, Fördercap **79.170,15 €**; FAQ nennt 79.167 € (Summe 47.500 + 31.667) | RL Nr. 4/5; FAQ Grundlagen 01 | VERBINDLICH (Rahmen) / ABGELEITET (Cap) |
 

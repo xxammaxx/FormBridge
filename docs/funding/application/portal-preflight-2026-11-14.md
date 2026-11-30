@@ -1,5 +1,7 @@
 # Portal-Preflight — Jahrgang 03 Innovation (Stand 14.11.2026)
 
+> **Testzahl-Hinweis (N1, 30.11.2026):** Die 109/19-Angaben in diesem Dokument sind historisch (Stand 13./14./19.11.2026). Aktuell: 120 Finanztests + 23 Evidenztests (143).
+
 **Zweck:** Den tatsächlichen Stand der Online-Bewerbung dokumentieren, die öffentlich belegbaren Portalfelder gegen die vorhandene Fassung prüfen und die verbleibenden Owner-Aktionen benennen. **Keine Einreichung, keine Kontoerstellung, keine E-Mail.**
 **Status:** **READY_WITH_EXPLICIT_BLOCKERS** — Bewerbungstext und Feldvorlage sind vorbereitet; der Live-Abgleich ist ohne Owner-Login nicht möglich, persönliche Angaben fehlen, und die formale Q2-Zulassungsvoraussetzung ist derzeit **nicht erfüllt**.
 

@@ -25,7 +25,7 @@ python3 -m unittest discover \
 Ausgabe in [`test-output.txt`](test-output.txt). Erwartet:
 
 ```text
-Ran 109 tests in ...s
+Ran 120 tests in ...s (aktuell; archiviert: 109)
 
 OK
 ```
@@ -78,6 +78,8 @@ Vollständige Begründung: [financial-model.md](../financial-model.md) §2.
 | `TestInvalidModels` | alte/fehlerhafte Modelle, 95-%-Verletzungen | 8 |
 | `TestTenMonth` | 83.337-Cap, 79.170,15, Kombination, K5 | 12 |
 | **Summe** | | **109** |
+
+> **Testzahl-Hinweis (N1, 30.11.2026):** Klassenzahlen/Summe 109 sind der archivierte Stand; aktuell 120 Finanztests + 23 Evidenztests (143).
 
 ## 7. Grenzen
 

@@ -1,5 +1,7 @@
 # Review — Bewerbungsreife JG03 Innovation (14.11.2026)
 
+> **Testzahl-Hinweis (N1, 30.11.2026):** Die 109/19-Angaben in diesem Dokument sind historisch (Stand 13./14./19.11.2026). Aktuell: 120 Finanztests + 23 Evidenztests (143).
+
 **Geprüfter Candidate:** `ef968f9652069c0f92051db8f91d0125ed70ec1e` · **Branch:** `docs/funding-decision-2026-11-13`
 **Charakter:** Zwei unabhängige, read-only Reviews. Keine Selbstrezension, keine Einreichung, kein Portal-Login, keine E-Mail.
 **Status:** **`READY_WITH_EXPLICIT_BLOCKERS`** — nicht `READY_FOR_PORTAL_OWNER_APPROVAL`.

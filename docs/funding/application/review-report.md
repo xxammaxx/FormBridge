@@ -1,5 +1,7 @@
 # Unabhängige Reviews — FormBridge-Bewerbung (Runde 3, final)
 
+> **Testzahl-Hinweis (N1, 30.11.2026):** Die 109/19-Angaben in diesem Dokument sind historisch (Stand 13./14./19.11.2026). Aktuell: 120 Finanztests + 23 Evidenztests (143).
+
 **Geprüfter Candidate:** `9ed862253da0be133157540ae0891d26bf65ade9` · **Q2/Owner-Input-Delta:** `d98e80eb892027d65067f2626b437a99e5048883` (dokumentations-only) · **Branch:** `docs/funding-decision-2026-11-13`
 **Verdicts:** Reviewer A **PASS** · Reviewer B **PASS**
 **Charakter:** Zwei getrennte, read-only Reviewer-Prozesse mit eigenen Primärquellen-Abrufen. Keine Selbstrezension. Keine Förderzusage.

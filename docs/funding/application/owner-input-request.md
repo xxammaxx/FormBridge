@@ -39,7 +39,7 @@
 ## E. Was der Agent bereits erledigt hat
 
 - Vollständiger Bewerbungstext, Portal-Mapping, Plan, Budget, Evidenz, Runbook.
-- 109/109 Tests, 0 gebrochene Links.
+- 120/23 Tests (120 Finanztests + 23 Evidenztests), 0 gebrochene Links.
 - Reviewer A/B: PASS/PASS.
 - Q2-Quellenanalyse: aktuelle PTF-Wiki verlangt Steuernummer/Anmeldung zum formalen Antrag; „erst zum Förderbeginn“ nicht sicher.
 - Q2/Q3-Anfrageentwürfe: **nicht versendet**.

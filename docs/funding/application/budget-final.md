@@ -115,7 +115,7 @@ RL Nr. 4 erlaubt 6 + 4 Monate; RL Nr. 5 begrenzt die zweite Phase auf 33.337 €
 
 ## 11. Reproduzierbarkeit
 
-Die Rechnung ist mit [validation/financial_model.py](../decision/validation/financial_model.py) und **109/109 Tests** reproduzierbar:
+Die Rechnung ist mit [validation/financial_model.py](../decision/validation/financial_model.py) und **120 Finanztests + 23 Evidenztests (143)** reproduzierbar:
 
 ```bash
 python3 -m unittest discover -s docs/funding/decision/validation -p 'test_*.py' -v

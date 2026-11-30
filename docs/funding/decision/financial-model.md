@@ -236,7 +236,7 @@ python3 -m unittest discover -s docs/funding/decision/validation -p 'test_*.py' 
 - De-minimis 0 / 260.000 / 299.900 / 300.000 / 310.000; Kombination regular + Second Stage.
 - 10-Monats-Cap 83.337 € und 79.170,15 €.
 
-**Hinweis zur Vorgeschichte:** Die frühere Behauptung „56/57 Tests, 1 Skript-Bug" war **nicht reproduzierbar**, weil das Testskript nicht im Repository archiviert war. Revision 4 ersetzt sie durch die hier archivierte, vollständig lauffähige Suite. Die Zahl 57 ist damit historisch; der aktuelle, tatsächliche Testumfang ist **109**.
+**Hinweis zur Vorgeschichte:** Die frühere Behauptung „56/57 Tests, 1 Skript-Bug" war **nicht reproduzierbar**, weil das Testskript nicht im Repository archiviert war. Revision 4 ersetzt sie durch die hier archivierte, vollständig lauffähige Suite. Die Zahl 57 ist damit historisch; der aktuelle, tatsächliche Testumfang ist **120 Finanztests + 23 Evidenztests (143)**; Revision 4 archivierte 109.
 
 ## 8. Planungsempfehlung (keine Förderzusage)
 

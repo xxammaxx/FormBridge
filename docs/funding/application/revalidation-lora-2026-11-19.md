@@ -1,5 +1,7 @@
 # Revalidierung — RF1-LoRA-Delta (19.11.2026)
 
+> **Testzahl-Hinweis (N1, 30.11.2026):** Die 109/19-Angaben in diesem Dokument sind historisch (Stand 13./14./19.11.2026). Aktuell: 120 Finanztests + 23 Evidenztests (143).
+
 **Status:** `DELTA_VALIDATED_WITH_BLOCKERS` · Basis: `d8dff21ea65b8ebe706b0ad02987559f6812fcba`. Dokumentarische Prüfung, keine Modell- oder Fördervalidierung und keine neuen unabhängigen Reviewer-A/B-Reviews. Historische Reviews beziehen sich auf ihre jeweiligen Basis-SHAs.
 
 ## Prüfungen

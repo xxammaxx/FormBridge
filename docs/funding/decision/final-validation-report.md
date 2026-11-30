@@ -1,5 +1,7 @@
 # Finaler Validierungsbericht — Runde 3 (13.11.2026)
 
+> **Testzahl-Hinweis (N1, 30.11.2026):** Die 109/19-Angaben in diesem Dokument sind historisch (Stand 13./14./19.11.2026). Aktuell: 120 Finanztests + 23 Evidenztests (143).
+
 **Status:** **FINAL (Dokumentation)**
 
 > **Nachtrag 25.11.2026 — End-to-End-Sign-Off (V1–V8) auf `main` (Code-Stand `fbeffda`, Zertifikat `b7aff8b`).** Dieser Bericht dokumentiert die Validierungsrunde 3 vom 13.11.2026. Der aktuelle Stand wurde am 25.11.2026 vollständig neu geprüft (frischer Checkout, alle Prüfungen erneut ausgeführt):

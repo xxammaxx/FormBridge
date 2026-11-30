@@ -1,5 +1,7 @@
 # Review — Gründungsstrategie und Q2 (docs-only Delta)
 
+> **Testzahl-Hinweis (N1, 30.11.2026):** Die 109/19-Angaben in diesem Dokument sind historisch (Stand 13./14./19.11.2026). Aktuell: 120 Finanztests + 23 Evidenztests (143).
+
 **Stand:** 13.11.2026 · **Geprüfter Candidate:** `d062d9dbf4a05b0e4bac38506a3a0b4deedc191c` · **Branch:** `docs/funding-decision-2026-11-13`
 **Charakter:** Zwei unabhängige, read-only Reviews mit eigenen Quellenabrufen. Keine Selbstrezension. Keine Förderzusage, keine Rechtsberatung.
 

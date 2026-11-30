@@ -1,5 +1,7 @@
 # Review A — Finanzielle und numerische Korrektheit (Runde 3)
 
+> **Testzahl-Hinweis (N1, 30.11.2026):** Die 109/19-Angaben in diesem Dokument sind historisch (Stand 13./14./19.11.2026). Aktuell: 120 Finanztests + 23 Evidenztests (143).
+
 **Reviewer:** unabhängiger Agent-Prozess, frischer Kontext, read-only · **Datum:** 13.11.2026
 **Geprüfter Candidate:** `fe3bd6ec891575fdae6f05d717de7697819302cd` (Branch `docs/funding-decision-2026-11-13`)
 **Verdict:** **PASS** — Finanzkern korrekt, reproduzierbar; keine materiellen Findings. Verbleibende Punkte sind LOW/NONBLOCKING.
