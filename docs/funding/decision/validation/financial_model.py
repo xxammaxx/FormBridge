@@ -34,6 +34,7 @@ turn into an over-claim against the funding ceiling.
 
 from __future__ import annotations
 
+import sys
 from dataclasses import dataclass, field
 from decimal import Context, Decimal, InvalidOperation, ROUND_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP, localcontext
 from typing import Iterable, Sequence
@@ -571,19 +572,7 @@ def scenario_rows() -> Iterable[dict[str, str]]:
     add("F 200 h part-time", f)
     add("G1 Second Stage 633 h", g633)
     add("G2 Second Stage 634 h", g634)
-    rows.append(
-        {
-            "scenario": "H de-minimis prior 260,000",
-            "hours": "950",
-            "rate": "50.00",
-            "pk": str(h.pk),
-            "gk": str(h.gk),
-            "g": str(h.g),
-            "f": str(h.f_effective),
-            "ea": str(h.ea_effective),
-            "violations": ", ".join(h.violations) or "none",
-        }
-    )
+    add("H de-minimis prior 260,000", h)
     rows.append(
         {
             "scenario": "I 10-month (950 h + 634 h)",
@@ -600,12 +589,20 @@ def scenario_rows() -> Iterable[dict[str, str]]:
     return rows
 
 
-if __name__ == "__main__":  # pragma: no cover - manual report helper
-    print("| Szenario | Stunden | Satz | PK | GK | G | F | EA | Verstöße |")
-    print("|---|---:|---:|---:|---:|---:|---:|---:|---|")
+def format_scenario_table() -> str:
+    """Return the archived A-I scenario table, including its final newline."""
+    lines = [
+        "| Szenario | Stunden | Satz | PK | GK | G | F | EA | Verstöße |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---|",
+    ]
     for row in scenario_rows():
-        print(
+        lines.append(
             "| {scenario} | {hours} | {rate} | {pk} | {gk} | {g} | {f} | {ea} | {violations} |".format(
                 **row
             )
         )
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":  # pragma: no cover - manual report helper
+    sys.stdout.write(format_scenario_table())

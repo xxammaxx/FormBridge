@@ -11,6 +11,7 @@ formula without changing the documented expectation fails the test.
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -32,9 +33,11 @@ from financial_model import (
     combined_ten_month_budget,
     compute_budget,
     floor_money,
+    format_scenario_table,
     money,
     quarterly_schedule,
     rate_threshold_for_cost_cap,
+    scenario_rows,
     second_stage_budget,
 )
 
@@ -611,6 +614,77 @@ class TestTenMonth(unittest.TestCase):
         second = second_stage_budget(633, regular_hours=633)
         combined = combined_ten_month_budget(regular, second)
         self.assertTrue(combined["compliant"], combined["violations"])
+
+
+class TestScenarioReport(unittest.TestCase):
+    """Golden table and stable scenario ordering."""
+
+    def test_golden_matches_scenario_report(self) -> None:
+        expected = Path(__file__).with_name("scenario-report.md").read_text(encoding="utf-8")
+        self.assertEqual(format_scenario_table(), expected)
+
+    def test_label_sequence(self) -> None:
+        labels = [row["scenario"] for row in scenario_rows()]
+        self.assertEqual(
+            labels,
+            [
+                "A 950 h, no overhead",
+                "B 950 h, 5 % overhead (baseline)",
+                "C 950 h, exact rate threshold (proof)",
+                "D 700 h, 5 % overhead",
+                "D 800 h, 5 % overhead",
+                "D 850 h, 5 % overhead",
+                "D 950 h, 5 % overhead",
+                "E FAQ logic (5.263 % overhead on PK)",
+                "F 200 h part-time",
+                "G1 Second Stage 633 h",
+                "G2 Second Stage 634 h",
+                "H de-minimis prior 260,000",
+                "I 10-month (950 h + 634 h)",
+            ],
+        )
+
+
+class TestBudgetAsDict(unittest.TestCase):
+    """Budget.as_dict remains a JSON-safe public shape."""
+
+    def test_baseline_shape_and_values(self) -> None:
+        data = compute_budget(950).as_dict()
+        self.assertEqual(
+            set(data),
+            {
+                "phase",
+                "hours",
+                "rate",
+                "overhead_rate",
+                "apply_overhead",
+                "rate_proof",
+                "pk",
+                "gk",
+                "g",
+                "f",
+                "ea",
+                "f_effective",
+                "ea_effective",
+                "f_available",
+                "prior_deminimis",
+                "cost_cap",
+                "hours_cap",
+                "funding_communication_cap",
+                "compliant",
+                "violations",
+            },
+        )
+        self.assertIsInstance(data["hours"], int)
+        self.assertIsInstance(data["apply_overhead"], bool)
+        self.assertIsInstance(data["compliant"], bool)
+        self.assertIsInstance(data["violations"], list)
+        json.dumps(data)
+        self.assertEqual(data["pk"], "47500.00")
+        self.assertEqual(data["gk"], "2375.00")
+        self.assertEqual(data["g"], "49875.00")
+        self.assertEqual(data["f"], "47381.25")
+        self.assertEqual(data["ea"], "2493.75")
 
 
 class TestRateThresholdLimits(unittest.TestCase):
