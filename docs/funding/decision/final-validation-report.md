@@ -17,7 +17,7 @@
 | **V7** Förder- und Antragsintegrität | **PASS** — 109/109 Finanztests; alle wortlimitierten Abschnitte innerhalb der Limits; 0 `OWNER_*`-Platzhalter; M1–M9 beantwortet; LIC/HOURS/SECOND_STAGE/A1/A4/A5/B2 final bzw. entschieden |
 | **V8** Öffentliche Website | **PASS** — `node --check` OK, `demo.test.cjs` 2/2, 7 `blob/main/...`-Links lösen auf, letzter Actions-Lauf = success |
 
-**Damit ist C15 (`Validierungs-Baseline-Lag`) `RESOLVED`:** die PASS-Records der Runden 1–3 gelten unverändert für ihre Baseline-SHAs, und der aktuelle Code-Stand ist zusätzlich mechanisch zertifiziert (128/128 Tests, 0 gebrochene Links, 0 Platzhalter, Lizenz und Datenschutz geprüft). Vollständige Tabelle mit Einzelnachweisen: Validierungsbericht des Bewerbungspakets, Abschnitt „End-to-End-Sign-Off“.
+**Damit ist C15 (`Validierungs-Baseline-Lag`) `RESOLVED`:** die PASS-Records der Runden 1–3 gelten unverändert für ihre Baseline-SHAs, und der aktuelle Code-Stand ist zusätzlich mechanisch zertifiziert (143/143 Tests: 120 Finanztests + 23 Evidenztests, 0 gebrochene Links, 0 Platzhalter, Lizenz und Datenschutz geprüft). Vollständige Tabelle mit Einzelnachweisen: Validierungsbericht des Bewerbungspakets, Abschnitt „End-to-End-Sign-Off“.
  · **Geprüfter Candidate:** `b85ef7e2ae9ced55ef3b393399688fb8b03b3ce1` · **Branch:** `docs/funding-decision-2026-11-13` · **Reviewer:** A (Finanzen) **PASS**, B (Förderrecht/Evidenz/Vergleich) **PASS**
 
 > **Scope-Hinweis:** Dieser PASS gilt für das **Entscheidungs-/Finanzpaket** (Decision-Dokumente), **nicht** für das separate Bewerbungspaket unter [`application/`](../application/README.md). Die Bewerbungs-Reviews A/B haben einen eigenen Candidate und ein eigenes Gate.
