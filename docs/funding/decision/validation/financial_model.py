@@ -268,7 +268,7 @@ def compute_budget(
     gk = floor_money(pk * overhead_d)
     g = pk + gk
 
-    if g > cost_cap_d:
+    if g > cost_cap_d:  # K6: cost cap
         violations.append("total_cost_cap_exceeded")
 
     f = floor_money(g * D95)
@@ -291,8 +291,9 @@ def compute_budget(
     if prior_d + f_effective > DEMINIMIS_LIMIT:
         violations.append("deminimis_limit_exceeded")
 
-    # Identity checks after rounding.  These are asserted here so that a
-    # future model change cannot silently break them.
+    # K1-K4 and K8 are self-checks: with valid inputs they never fire; they
+    # guard future regressions. K5 is enforced in combined_ten_month_budget(),
+    # K6 is represented by the cap violations below, K7 checks the overhead base.
     if g != pk + gk:
         violations.append("K1_cost_identity_failed")
     if g != f_effective + ea_effective:
@@ -381,14 +382,14 @@ def combined_ten_month_budget(
     violations: list[str] = []
     # K5 for the combined frame: the Second Stage cannot claim more hours
     # than the regular phase that the applicant actually requested.
-    if second.hours > regular.hours:
+    if second.hours > regular.hours:  # K5
         violations.append("K5_second_stage_hours_exceed_regular_phase")
     # Propagate child violations instead of hiding a non-compliant phase
     # behind a compliant combined total.
     for phase_name, budget in (("regular", regular), ("second", second)):
         for violation in budget.violations:
             violations.append(f"{phase_name}:{violation}")
-    if total_g > MAX_COST_TEN_MONTH:
+    if total_g > MAX_COST_TEN_MONTH:  # K6
         violations.append("ten_month_total_cost_cap_exceeded")
     if total_f > floor_money(MAX_COST_TEN_MONTH * D95):
         violations.append("ten_month_funding_cap_exceeded")

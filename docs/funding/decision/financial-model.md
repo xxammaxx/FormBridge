@@ -212,7 +212,7 @@ K7  GK-Regel:             GK <= 0,05 × PK (FAQ-Lesart)
 K8  Rundung:              alle Größen cent-exakt; K1/K2 nach Rundung erhalten
 ```
 
-Zusätzlich prüft das Modell: `F <= 47.500 €` (Kommunikationsdeckel), `F_second <= 31.667 €` (Kommunikationsdeckel), `F_ten <= 79.170,15 €` (abgeleiteter Cap) und die De-minimis-Restverfügbarkeit.
+**Zuordnung der Laufzeitprüfungen:** K1–K4 und K8 sind Selbstprüfungen, die bei gültigen Eingaben nicht auslösen; K5 wird in `combined_ten_month_budget()` geprüft (`K5_second_stage_hours_exceed_regular_phase`); K6 ist durch die Cap-Verstöße `total_cost_cap_exceeded` (regulär) und `ten_month_total_cost_cap_exceeded` (10 Monate) vertreten; K7 ist `K7_overhead_base_exceeded`. Zusätzlich prüft das Modell: `F <= 47.500 €` (Kommunikationsdeckel), `F_second <= 31.667 €` (Kommunikationsdeckel), `F_ten <= 79.170,15 €` (abgeleiteter Cap) und die De-minimis-Restverfügbarkeit.
 
 ## 7. Reproduzierbare Testevidenz
 
