@@ -35,10 +35,8 @@ turn into an over-claim against the funding ceiling.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from decimal import Decimal, ROUND_DOWN, ROUND_HALF_UP, getcontext
+from decimal import Context, Decimal, InvalidOperation, ROUND_DOWN, ROUND_HALF_EVEN, ROUND_HALF_UP, localcontext
 from typing import Iterable, Sequence
-
-getcontext().prec = 28
 
 CENT = Decimal("0.01")
 ZERO = Decimal("0.00")
@@ -68,14 +66,32 @@ class ModelError(ValueError):
     """Raised for inputs that are not merely non-compliant but nonsensical."""
 
 
+def _dec(value: Decimal | str | int, name: str) -> Decimal:
+    """Convert one model input to a finite Decimal or raise ModelError."""
+    if isinstance(value, bool) or isinstance(value, float):
+        raise ModelError(f"{name} must use Decimal, str or int")
+    if isinstance(value, Decimal):
+        result = value
+    elif isinstance(value, (str, int)):
+        try:
+            result = Decimal(value)
+        except (InvalidOperation, ValueError):
+            raise ModelError(f"{name} is not a valid decimal") from None
+    else:
+        raise ModelError(f"{name} must use Decimal, str or int")
+    if not result.is_finite():
+        raise ModelError(f"{name} must be finite")
+    return result
+
+
 def money(value: Decimal | str | int) -> Decimal:
     """Round half-up to the cent (normal monetary display)."""
-    return Decimal(value).quantize(CENT, rounding=ROUND_HALF_UP)
+    return _dec(value, "value").quantize(CENT, rounding=ROUND_HALF_UP)
 
 
 def floor_money(value: Decimal | str | int) -> Decimal:
     """Round down to the cent (never over-claim)."""
-    return Decimal(value).quantize(CENT, rounding=ROUND_DOWN)
+    return _dec(value, "value").quantize(CENT, rounding=ROUND_DOWN)
 
 
 @dataclass(frozen=True)
@@ -197,23 +213,42 @@ def compute_budget(
     exact violation instead of just catching an exception.
     """
 
-    rate_d = Decimal(rate)
-    overhead_d = Decimal(overhead_rate) if apply_overhead else ZERO
-    prior_d = Decimal(prior_deminimis)
+    if isinstance(hours, bool) or not isinstance(hours, int):
+        raise ModelError("hours must be an integer")
+    if hours > 10**9:
+        raise ModelError("hours too large to model")
+
+    rate_d = _dec(rate, "rate")
+    raw_overhead = _dec(overhead_rate, "overhead_rate")
+    if raw_overhead < 0:
+        raise ModelError("overhead_rate must not be negative")
+    overhead_d = raw_overhead if apply_overhead else ZERO
+    prior_d = _dec(prior_deminimis, "prior_deminimis")
+    try:
+        prior_cent = prior_d.quantize(CENT)
+    except InvalidOperation:
+        raise ModelError("prior_deminimis must be cent-exact") from None
+    if prior_d != prior_cent:
+        raise ModelError("prior_deminimis must be cent-exact")
+
+    if hours_cap is None:
+        hours_cap_i = MAX_HOURS_REGULAR
+    elif isinstance(hours_cap, bool) or not isinstance(hours_cap, int):
+        raise ModelError("hours_cap must be an integer")
+    else:
+        hours_cap_i = hours_cap
 
     if phase == "regular":
-        cost_cap_d = Decimal(cost_cap) if cost_cap is not None else MAX_COST_REGULAR
-        hours_cap_i = int(hours_cap) if hours_cap is not None else MAX_HOURS_REGULAR
+        cost_cap_d = _dec(cost_cap, "cost_cap") if cost_cap is not None else MAX_COST_REGULAR
         comm_cap = (
-            Decimal(funding_communication_cap)
+            _dec(funding_communication_cap, "funding_communication_cap")
             if funding_communication_cap is not None
             else COMM_MAX_FUNDING
         )
     else:
-        cost_cap_d = Decimal(cost_cap) if cost_cap is not None else MAX_COST_SECOND
-        hours_cap_i = int(hours_cap) if hours_cap is not None else MAX_HOURS_REGULAR
+        cost_cap_d = _dec(cost_cap, "cost_cap") if cost_cap is not None else MAX_COST_SECOND
         comm_cap = (
-            Decimal(funding_communication_cap)
+            _dec(funding_communication_cap, "funding_communication_cap")
             if funding_communication_cap is not None
             else COMM_SECOND_FUNDING
         )
@@ -306,14 +341,14 @@ def second_stage_budget(
 ) -> Budget:
     """Second Stage: four months, 50 EUR/h cap, max. 33,337 EUR costs."""
 
+    if isinstance(hours, bool) or not isinstance(hours, int):
+        raise ModelError("hours must be an integer")
+    if hours < 0:
+        raise ModelError("hours must not be negative")
     if isinstance(regular_hours, bool) or not isinstance(regular_hours, int):
         raise ModelError("regular_hours must be an integer")
     if regular_hours < 0:
         raise ModelError("regular_hours must not be negative")
-    if hours > regular_hours:
-        # Let the generic cap check record it, but the cap is the regular
-        # phase hour count, not 950 by default.
-        pass
     return compute_budget(
         hours=hours,
         rate=rate,
@@ -383,12 +418,16 @@ def rate_threshold_for_cost_cap(
     50,000 / (950 * 1.05) = 50.1253132832... EUR/h.
     """
 
+    if isinstance(hours, bool) or not isinstance(hours, int):
+        raise ModelError("hours must be an integer")
     if hours <= 0:
         raise ModelError("hours must be positive")
-    overhead_d = Decimal(overhead_rate)
+    overhead_d = _dec(overhead_rate, "overhead_rate")
     if overhead_d < 0:
         raise ModelError("overhead_rate must not be negative")
-    return Decimal(cost_cap) / (Decimal(hours) * (ONE + overhead_d))
+    cost_cap_d = _dec(cost_cap, "cost_cap")
+    with localcontext(Context(prec=28, rounding=ROUND_HALF_EVEN)):
+        return cost_cap_d / (Decimal(hours) * (ONE + overhead_d))
 
 
 def quarterly_schedule(
@@ -402,7 +441,7 @@ def quarterly_schedule(
     input funding to the cent.
     """
 
-    f = Decimal(funding).quantize(CENT, rounding=ROUND_HALF_UP)
+    f = _dec(funding, "funding").quantize(CENT, rounding=ROUND_HALF_UP)
     if not weights or any(w < 0 for w in weights):
         raise ModelError("weights must be a non-empty non-negative sequence")
     total_weight = sum(weights)
@@ -411,10 +450,11 @@ def quarterly_schedule(
 
     parts: list[Decimal] = []
     allocated = ZERO
-    for weight in weights[:-1]:
-        part = floor_money(f * Decimal(weight) / Decimal(total_weight))
-        parts.append(part)
-        allocated += part
+    with localcontext(Context(prec=28, rounding=ROUND_HALF_EVEN)):
+        for weight in weights[:-1]:
+            part = floor_money(f * Decimal(weight) / Decimal(total_weight))
+            parts.append(part)
+            allocated += part
     parts.append(f - allocated)
     if any(p < 0 for p in parts):
         raise ModelError("funding too small for the requested schedule")
@@ -429,7 +469,13 @@ def combined_deminimis_check(
 ) -> dict[str, Decimal | bool]:
     """Check the rolling three-year de-minimis ceiling across several phases."""
 
-    prior = Decimal(prior_deminimis)
+    prior = _dec(prior_deminimis, "prior_deminimis")
+    try:
+        prior_cent = prior.quantize(CENT)
+    except InvalidOperation:
+        raise ModelError("prior_deminimis must be cent-exact") from None
+    if prior != prior_cent:
+        raise ModelError("prior_deminimis must be cent-exact")
     if prior < 0:
         raise ModelError("prior_deminimis must not be negative")
     total_aid = sum((b.f_effective for b in budgets), ZERO)
@@ -451,17 +497,18 @@ def cash_flow(budget: Budget) -> dict[str, Decimal]:
     parts = quarterly_schedule(budget.f_effective)
     # Costs are spread evenly over six months; the first call covers June
     # only, the second covers July-September, the third October-November.
-    monthly_cost = money(budget.g / Decimal(6))
-    quarter_cost = money(budget.g / Decimal(2))
-    monthly_ea = floor_money(budget.ea_effective / Decimal(6))
-    # The conservative cumulative peak occurs on 30 September, after four
-    # months of costs (June-September) but before the 01 October call.  It is
-    # not the same as a single quarter's cost: the June own-contribution gap
-    # remains unfunded until the second call.
-    four_month_cost = money(monthly_cost * Decimal(4))
-    cumulative_peak_cash_need = four_month_cost - parts[0]
-    four_month_ea = floor_money(budget.ea_effective * Decimal(4) / Decimal(6))
-    cumulative_peak_external = cumulative_peak_cash_need - four_month_ea
+    with localcontext(Context(prec=28, rounding=ROUND_HALF_EVEN)):
+        monthly_cost = money(budget.g / Decimal(6))
+        quarter_cost = money(budget.g / Decimal(2))
+        monthly_ea = floor_money(budget.ea_effective / Decimal(6))
+        # The conservative cumulative peak occurs on 30 September, after four
+        # months of costs (June-September) but before the 01 October call.  It is
+        # not the same as a single quarter's cost: the June own-contribution gap
+        # remains unfunded until the second call.
+        four_month_cost = money(monthly_cost * Decimal(4))
+        cumulative_peak_cash_need = four_month_cost - parts[0]
+        four_month_ea = floor_money(budget.ea_effective * Decimal(4) / Decimal(6))
+        cumulative_peak_external = cumulative_peak_cash_need - four_month_ea
     return {
         "first_call": parts[0],
         "second_call": parts[1],
@@ -486,7 +533,9 @@ def scenario_rows() -> Iterable[dict[str, str]]:
     b = compute_budget(950)
     c = compute_budget(950, rate=rate_threshold_for_cost_cap(), rate_proof=True)
     d = [compute_budget(h) for h in (700, 800, 850, 950)]
-    e = compute_budget(950, overhead_rate=(Decimal("2500") / Decimal("47500")))
+    with localcontext(Context(prec=28, rounding=ROUND_HALF_EVEN)):
+        e_overhead = Decimal("2500") / Decimal("47500")
+    e = compute_budget(950, overhead_rate=e_overhead)
     f = compute_budget(200)
     g633 = second_stage_budget(633)
     g634 = second_stage_budget(634)
